@@ -1,0 +1,149 @@
+@startuml classes-dominio
+skinparam dpi 150
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #F4F7FB
+skinparam classBorderColor #2F4A6D
+skinparam classAttributeIconSize 0
+skinparam nodesep 60
+skinparam ranksep 65
+
+title Diagrama de Classes — Modelo de Domínio (SGPJ)
+
+' ==================== ENUMERAÇÕES ====================
+enum Perfil {
+  ADMINISTRADOR
+  COORDENADOR
+  ADVOGADO
+  ASSISTENTE_DOCUMENTACAO
+  FINANCEIRO
+}
+
+enum Etapa {
+  DOCUMENTACAO
+  PRE_PROCESSUAL
+  PROTOCOLADO
+  ANALISE_RENUNCIA
+  RENUNCIADO
+}
+
+enum SituacaoContato {
+  SEM_RETORNO
+  NAO_ENVIOU_DOCUMENTOS
+  RESPONDE_REGULARMENTE
+  QUER_DESISTIR
+}
+
+enum SituacaoPeticao {
+  AGUARDANDO_DISTRIBUICAO
+  EM_ANDAMENTO
+  EM_CORRECAO
+  PROTOCOLADA
+}
+
+enum SituacaoPagamento {
+  PENDENTE
+  PAGO
+  ATRASADO
+  EXITO
+}
+
+enum FormaPagamento {
+  PIX
+  BOLETO
+  CARTAO_CREDITO
+  EXITO_FINAL
+}
+
+' ==================== CLASSES DE DOMÍNIO ====================
+class Usuario {
+  - id: Long
+  - nome: String
+  - email: String
+  - senhaHash: String
+  - perfil: Perfil
+  - ativo: Boolean
+  + autenticar(senha: String): Boolean
+  + alterarPerfil(perfil: Perfil): void
+  + inativar(): void
+  + possuiPerfil(perfil: Perfil): Boolean
+}
+
+class Cliente {
+  - id: Long
+  - nome: String
+  - cpf: String
+  - telefone: String
+  - email: String
+  - uf: String
+  + validarCpf(): Boolean
+  + listarCasos(): List<Caso>
+}
+
+class Caso {
+  - id: Long
+  - valorCausa: BigDecimal
+  - descricaoAcao: String
+  - prioritario: Boolean
+  - etapaAtual: Etapa
+  - situacaoContato: SituacaoContato
+  - pontuacaoPrioridade: Integer
+  - dataPrevistaEntrega: LocalDate
+  - versao: Integer
+  + calcularPrioridade(hoje: LocalDate): void
+  + documentacaoCompleta(): Boolean
+  + avancarEtapa(novaEtapa: Etapa, data: LocalDateTime): void
+  + distribuir(adv: Usuario, prevista: LocalDate): void
+  + calcularTempoNaEtapa(etapa: Etapa): Long
+}
+
+class MovimentacaoEtapa {
+  - id: Long
+  - etapa: Etapa
+  - dataHora: LocalDateTime
+}
+
+class DocumentoCaso {
+  - id: Long
+  - nomeDocumento: String
+  - obrigatorio: Boolean
+  - adicional: Boolean
+  - prazo: LocalDate
+  - recebido: Boolean
+  - dataRecebimento: LocalDate
+  + marcarRecebido(data: LocalDate): void
+  + desmarcar(): void
+}
+
+class Processo {
+  - id: Long
+  - numeroProcesso: String
+  - tribunal: String
+  - situacaoPeticao: SituacaoPeticao
+  - dataProtocolo: LocalDate
+  + atualizarSituacao(situacao: SituacaoPeticao): void
+  + registrarProtocolo(numero: String, tribunal: String, data: LocalDate): void
+}
+
+class Pagamento {
+  - id: Long
+  - valorHonorarios: BigDecimal
+  - formaPagamento: FormaPagamento
+  - parcelas: Integer
+  - dataVencimento: LocalDate
+  - dataPagamento: LocalDate
+  - situacao: SituacaoPagamento
+  - inadimplente: Boolean
+  + registrarPagamento(situacao: SituacaoPagamento, data: LocalDate): void
+  + verificarAtraso(hoje: LocalDate, protocolado: Boolean): void
+}
+
+' ==================== RELACIONAMENTOS ====================
+Cliente "1" -- "1..*" Caso : possui
+Usuario "0..1" <-- "*" Caso : responsavelPor
+Caso "1" *-- "1..*" MovimentacaoEtapa : registra
+Caso "1" *-- "1..*" DocumentoCaso : exige
+Caso "1" *-- "0..1" Processo : origina
+Caso "1" *-- "1" Pagamento : gera
+
+@enduml

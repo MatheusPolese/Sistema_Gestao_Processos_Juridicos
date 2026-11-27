@@ -1,0 +1,76 @@
+@startuml classes-conceitual
+skinparam dpi 150
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #F4F7FB
+skinparam classBorderColor #2F4A6D
+skinparam classAttributeIconSize 0
+skinparam nodesep 60
+skinparam ranksep 65
+hide methods
+
+title Diagrama de Classes — Modelo Conceitual (SGPJ)
+
+class Usuario {
+  nome
+  email
+  perfil
+  ativo
+}
+
+class Cliente {
+  nome
+  cpf
+  telefone
+  email
+  uf
+}
+
+class Caso {
+  valorCausa
+  descricaoAcao
+  prioritario
+  etapaAtual
+  situacaoContato
+  pontuacaoPrioridade
+  dataPrevistaEntrega
+}
+
+class MovimentacaoEtapa {
+  etapa
+  dataHora
+}
+
+class DocumentoCaso {
+  nomeDocumento
+  obrigatorio
+  adicional
+  prazo
+  recebido
+  dataRecebimento
+}
+
+class Processo {
+  numeroProcesso
+  tribunal
+  situacaoPeticao
+  dataProtocolo
+}
+
+class Pagamento {
+  valorHonorarios
+  formaPagamento
+  dataVencimento
+  dataPagamento
+  situacao
+  inadimplente
+}
+
+Cliente "1" -- "1..*" Caso : possui
+Usuario "0..1" -- "*" Caso : responsavelPor
+Caso "1" *-- "1..*" MovimentacaoEtapa : registra
+Caso "1" *-- "1..*" DocumentoCaso : exige
+Caso "1" *-- "0..1" Processo : origina
+Caso "1" *-- "1" Pagamento : gera
+
+@enduml
