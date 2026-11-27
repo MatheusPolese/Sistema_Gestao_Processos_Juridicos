@@ -1,0 +1,77 @@
+@startuml casos-de-uso
+skinparam dpi 150
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor #F4F7FB
+  BorderColor #2F4A6D
+}
+skinparam actorStyle awesome
+left to right direction
+title Diagrama de Casos de Uso — SGPJ (Sistema de Gestão de Processos Jurídicos)
+
+actor "Usuário" as U
+actor "Assistente de\nDocumentação" as AS
+actor "Coordenador /\nAdministrador" as CO
+actor "Advogado" as AD
+actor "Financeiro" as FI
+
+AS -up-|> U
+CO -up-|> U
+AD -up-|> U
+FI -up-|> U
+
+rectangle "SGPJ" {
+  usecase "UC01 Autenticar usuário" as UC01
+  usecase "UC02 Cadastrar cliente" as UC02
+  usecase "UC03 Pesquisar e\nconsultar casos" as UC03
+  usecase "UC04 Consultar painel\nde tarefas" as UC04
+  usecase "UC05 Cadastrar caso" as UC05
+  usecase "UC06 Controlar documentação\ndo caso" as UC06
+  usecase "UC07 Encaminhar caso para\npré-processual" as UC07
+  usecase "UC08 Distribuir caso" as UC08
+  usecase "UC09 Solicitar documento\nadicional" as UC09
+  usecase "UC10 Cadastrar processo" as UC10
+  usecase "UC11 Atualizar situação\ndo processo" as UC11
+  usecase "UC12 Registrar situação\nde pagamento" as UC12
+  usecase "UC13 Consultar indicadores\ne relatórios" as UC13
+  usecase "UC14 Gerenciar usuários" as UC14
+  usecase "UC15 Manter parâmetros" as UC15
+  usecase "UC16 Registrar histórico\ndo caso" as UC16
+}
+
+' Todos os perfis
+U --> UC01
+U --> UC02
+U --> UC03
+U --> UC04
+
+' Assistente de Documentação
+AS --> UC05
+AS --> UC06
+AS --> UC07
+
+' Advogado
+AD --> UC09
+AD --> UC10
+AD --> UC11
+
+' Financeiro
+FI --> UC12
+
+' Coordenador / Administrador
+CO --> UC08
+CO --> UC13
+CO --> UC14
+CO --> UC15
+
+' Extend
+UC02 .> UC05 : <<extend>>\n(cliente não cadastrado)
+
+' Include
+UC05 ..> UC16 : <<include>>
+UC07 ..> UC16 : <<include>>
+UC08 ..> UC16 : <<include>>
+UC10 ..> UC16 : <<include>>
+UC11 ..> UC16 : <<include>>
+@enduml
