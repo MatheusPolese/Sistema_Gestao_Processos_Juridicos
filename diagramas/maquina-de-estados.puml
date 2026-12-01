@@ -1,0 +1,55 @@
+@startuml
+skinparam dpi 150
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam state {
+  BackgroundColor #F4F7FB
+  BorderColor #2F4A6D
+  ArrowColor #2F4A6D
+}
+
+title Diagrama de Máquina de Estados — Classe Caso (SGPJ)
+
+[*] --> Documentacao : cadastrarCaso() [RN01]
+
+state "Documentação" as Documentacao {
+  [*] --> ColetandoDocumentos
+  ColetandoDocumentos : do / registrarContato()
+  
+  state docChoice <<choice>>
+  ColetandoDocumentos --> docChoice : marcarRecebido()
+  docChoice --> ColetandoDocumentos : [documentacaoCompleta() == false]
+  docChoice --> DocumentacaoConcluida : [documentacaoCompleta() == true]
+}
+
+Documentacao --> PreProcessual : encaminharPreProcessual() [RN02]
+
+state "Pré-processual" as PreProcessual {
+  [*] --> AguardandoDistribuicao
+  AguardandoDistribuicao --> ElaborandoPeticao : distribuir()
+  ElaborandoPeticao : do / atualizarSituacao(EM_ANDAMENTO)
+  
+  ElaborandoPeticao --> ElaborandoPeticao : distribuir() [redistribuição]
+  ElaborandoPeticao --> CorrigindoPeticao : atualizarSituacao(EM_CORRECAO)
+  CorrigindoPeticao : do / atualizarSituacao(EM_CORRECAO)
+  CorrigindoPeticao --> ElaborandoPeticao : atualizarSituacao(EM_ANDAMENTO)
+}
+
+PreProcessual --> Protocolado : registrarProtocolo() [RN04]
+
+state "Protocolado" as Protocolado {
+  [*] --> AguardandoPagamento
+  AguardandoPagamento : do / verificarAtraso()
+  
+  state pagChoice <<choice>>
+  AguardandoPagamento --> pagChoice : registrarPagamento() [RN05]
+  pagChoice --> Pago : [situacao == PAGO]
+  pagChoice --> Exito : [situacao == EXITO]
+  
+  AguardandoPagamento --> Atrasado : [hoje > dataVencimento] [RN07]
+  Atrasado --> Pago : registrarPagamento(PAGO)
+}
+
+Protocolado --> [*]
+
+@enduml

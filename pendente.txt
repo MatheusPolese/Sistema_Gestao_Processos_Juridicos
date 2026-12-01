@@ -1,4 +1,4 @@
 ajeitar requistos funcionais( diminuir tamnho ) e colocar oq é regra de negocio em regra de negocio
-1 RF RNF RN
+vamos
 2 diagrama de casos de uso ok
 3 Documentação dos casos de uso
