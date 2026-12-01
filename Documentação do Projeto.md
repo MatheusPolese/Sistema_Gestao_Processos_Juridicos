@@ -523,3 +523,72 @@ O SGPJ centraliza o ciclo de vida do caso, do contrato assinado até o protocolo
 
 - **A1 – Falha na gravação (passo 2):** o sistema desfaz a operação que a originou e informa o erro, para que nenhuma alteração fique sem histórico.
   **Pós-condições:** registro incluído no histórico do caso, visível no UC03.
+
+
+### 3.1 Diagramas UML
+
+#### Diagrama de Casos de Uso
+![Diagrama de Casos de Uso](docs/img/diagramas/img-diagrama-casos-de-uso.PNG)
+
+#### Diagrama de Classes — Modelo Conceitual
+![Diagrama de Classes Conceitual](docs/img/diagramas/img-diagrama-classes-conceitual.PNG)
+
+#### Diagrama de Classes — Modelo de Domínio
+![Diagrama de Classes de Domínio](docs/img/diagramas/img-diagrama-classes-dominio.PNG)
+
+#### Diagrama de Máquina de Estados — Classe Caso
+![Diagrama de Máquina de Estados](docs/img/diagramas/img-diagrama-maquina-de-estados.PNG)
+
+---
+
+### 4.3 Capturas de tela do protótipo
+
+**Tela 01 — Autenticação no Sistema (UC01)**
+![Tela de Autenticação](docs/img/prototipo/autenticação.png)
+
+**Tela 02 — Painel de Tarefas por Perfil (UC04)**
+![Painel de Tarefas](docs/img/prototipo/painel-de-tarefas.png)
+
+**Tela 03 — Pesquisa e Listagem de Casos (UC03)**
+![Pesquisa e Listagem de Casos](docs/img/prototipo/pesquisa-listagem-casos.png)
+
+**Tela 04 — Cadastro de Novo Cliente e Caso (UC02, UC05)**
+![Cadastro de Novo Cliente e Caso](docs/img/prototipo/cadastro-novo-cliente-e-caso.png)
+
+**Tela 05 — Detalhes e Fluxo Operacional do Caso (UC06, UC07, UC08, UC09, UC10, UC11, UC12, UC16)**
+![Detalhes do Caso](docs/img/prototipo/detalhes-do-caso.png)
+
+**Tela 06 — Indicadores e Relatórios Gerenciais (UC13)**
+![Indicadores e Relatórios](docs/img/prototipo/indicadores-e-relatorios.png)
+
+**Tela 07 — Gerenciamento de Usuários e Perfis (UC14)**
+![Gerenciamento de Usuários](docs/img/prototipo/usuarios.png)
+
+**Tela 08 — Manutenção de Parâmetros do Sistema (UC15)**
+![Manutenção de Parâmetros](docs/img/prototipo/parametros.png)
+
+---
+
+## 5 Considerações finais
+
+### 5.1 Principais desafios encontrados
+O maior desafio durante o desenvolvimento do projeto foi delimitar com precisão o escopo e separar as responsabilidades entre **Requisitos Funcionais** e **Regras de Negócio**. Inicialmente, diversas restrições de domínio (como o bloqueio de avanço de etapa com documentos pendentes ou a exigência de protocolo prévio para cobrança de honorários) estavam misturadas à descrição funcional. Refatorar esses itens exigiu revisar toda a matriz de rastreabilidade para garantir que nenhuma regra ficasse implícita ou sem cobertura nos casos de uso e diagramas.
+
+### 5.2 Aprendizados com a integração entre análise e projeto
+A construção sequencial e rastreável dos artefatos evidenciou como a fase de análise sustenta diretamente as decisões de projeto. Ao modelar o **Diagrama de Classes de Domínio** e o **Diagrama de Máquina de Estados** da entidade `Caso`, foi possível validar se todos os estados, métodos e condições de guarda (`RN01` a `RN10`) estavam cobertos. Por fim, a criação do protótipo funcional confirmou que cada caso de uso (`UC01` a `UC16`) possui interface clara e coerente com o fluxo de trabalho de cada ator.
+
+### 5.3 Melhorias futuras
+Para evoluções futuras do SGPJ, destacam-se:
+- **Integração com APIs de Tribunais (DataJud / PJe):** captura automática de movimentações processuais após o protocolo da petição inicial.
+- **Notificações automatizadas:** envio de alertas via WhatsApp Business API e e-mail para cobrança de documentos pendentes aos clientes e avisos de prazos internos aos advogados.
+- **Assinatura eletrônica integrada:** geração automática de procurações e contratos de honorários com integração via webhook para avançar o status do documento sem baixa manual.
+
+---
+
+## 6 Referências
+
+- BEZERRA, Eduardo. **Princípios de análise e projeto de sistemas com UML**. 3. ed. Rio de Janeiro: Elsevier, 2014.
+- GUEDES, Gilleanes T. A. **UML 2: uma abordagem prática**. 2. ed. São Paulo: Novatec, 2011.
+- SOMMERVILLE, Ian. **Engenharia de Software**. 10. ed. São Paulo: Pearson, 2019.
+- **PlantUML** — Ferramenta utilizada para a modelagem e geração dos diagramas UML (Casos de Uso, Classes Conceitual, Classes de Domínio e Máquina de Estados). Disponível em: <https://plantuml.com/>.
+- **HTML5 / CSS3 / JavaScript** — Tecnologias utilizadas na construção do protótipo navegável das interfaces do sistema.
