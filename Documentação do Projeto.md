@@ -571,17 +571,25 @@ O SGPJ centraliza o ciclo de vida do caso, do contrato assinado até o protocolo
 
 ## 5 Considerações finais
 
+## 5 Considerações finais
+
 ### 5.1 Principais desafios encontrados
-O maior desafio durante o desenvolvimento do projeto foi delimitar com precisão o escopo e separar as responsabilidades entre **Requisitos Funcionais** e **Regras de Negócio**. Inicialmente, diversas restrições de domínio (como o bloqueio de avanço de etapa com documentos pendentes ou a exigência de protocolo prévio para cobrança de honorários) estavam misturadas à descrição funcional. Refatorar esses itens exigiu revisar toda a matriz de rastreabilidade para garantir que nenhuma regra ficasse implícita ou sem cobertura nos casos de uso e diagramas.
+Durante o desenvolvimento da especificação e modelagem do SGPJ, destacaram-se os seguintes desafios metodológicos e técnicos:
+
+* **Separação entre requisitos funcionais e regras de negócio:** delimitar com precisão o que constituía uma funcionalidade direta do sistema (ações executadas pelos atores) em oposição às restrições, validações e políticas condicionais que governam o fluxo jurídico.
+* **Abstração de processos internos:** distinguir os requisitos essenciais e padronizáveis do domínio jurídico daquelas particularidades operacionais que variam conforme a cultura ou o porte de cada escritório de advocacia.
+* **Consistência na modelagem de diagramas:** garantir o alinhamento semântico e estrutural entre os diferentes níveis de abstração (casos de uso, classes de domínio e máquina de estados), assegurando que nenhuma transição ou regra ficasse descoberta entre os artefatos.
 
 ### 5.2 Aprendizados com a integração entre análise e projeto
 A construção sequencial e rastreável dos artefatos evidenciou como a fase de análise sustenta diretamente as decisões de projeto. Ao modelar o **Diagrama de Classes de Domínio** e o **Diagrama de Máquina de Estados** da entidade `Caso`, foi possível validar se todos os estados, métodos e condições de guarda (`RN01` a `RN10`) estavam cobertos. Por fim, a criação do protótipo funcional confirmou que cada caso de uso (`UC01` a `UC16`) possui interface clara e coerente com o fluxo de trabalho de cada ator.
 
 ### 5.3 Melhorias futuras
 Para evoluções futuras do SGPJ, destacam-se:
-- **Integração com APIs de Tribunais (DataJud / PJe):** captura automática de movimentações processuais após o protocolo da petição inicial.
-- **Notificações automatizadas:** envio de alertas via WhatsApp Business API e e-mail para cobrança de documentos pendentes aos clientes e avisos de prazos internos aos advogados.
-- **Assinatura eletrônica integrada:** geração automática de procurações e contratos de honorários com integração via webhook para avançar o status do documento sem baixa manual.
+
+* **Integração com APIs de Tribunais (DataJud / PJe):** captura automática de movimentações processuais após o protocolo da petição inicial.
+* **Notificações automatizadas:** envio de alertas via WhatsApp Business API e e-mail para cobrança de documentos pendentes aos clientes e avisos de prazos internos aos advogados.
+* **Assinatura eletrônica integrada:** geração automática de procurações e contratos de honorários com integração via *webhook* para avançar o status do documento sem baixa manual.
+* **Validação em ambiente real (Projeto Piloto):** implantação e teste do sistema na rotina operacional de um escritório de advocacia em funcionamento, visando coletar métricas de usabilidade e aderência ao fluxo prático.
 
 ---
 
