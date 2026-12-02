@@ -571,8 +571,6 @@ O SGPJ centraliza o ciclo de vida do caso, do contrato assinado até o protocolo
 
 ## 5 Considerações finais
 
-## 5 Considerações finais
-
 ### 5.1 Principais desafios encontrados
 Durante o desenvolvimento da especificação e modelagem do SGPJ, destacaram-se os seguintes desafios metodológicos e técnicos:
 
@@ -586,6 +584,8 @@ A construção sequencial e rastreável dos artefatos evidenciou como a fase de 
 ### 5.3 Melhorias futuras
 Para evoluções futuras do SGPJ, destacam-se:
 
+* **Adição de etapas póstumas ao protocolo e suas propriedades:** expansão do ciclo de vida do caso para contemplar fases posteriores ao protocolo da petição inicial (como acompanhamento de audiências, prazos recursais, sentença e trânsito em julgado), incluindo seus respectivos estados e metadados específicos.
+* **Adição de visualização em Kanban no protótipo:** adaptação dos *enums* de tarefas para o formato Kanban, proporcionando uma visualização mais intuitiva no painel de tarefas.
 * **Integração com APIs de Tribunais (DataJud / PJe):** captura automática de movimentações processuais após o protocolo da petição inicial.
 * **Notificações automatizadas:** envio de alertas via WhatsApp Business API e e-mail para cobrança de documentos pendentes aos clientes e avisos de prazos internos aos advogados.
 * **Assinatura eletrônica integrada:** geração automática de procurações e contratos de honorários com integração via *webhook* para avançar o status do documento sem baixa manual.
